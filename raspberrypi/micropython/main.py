@@ -1,27 +1,20 @@
-# main.py - read a BMP180 (GY-68) on a Pico W
-# Wiring: VIN -> 3V3(OUT) pin 36, GND -> GND, SDA -> GP4 (pin 6), SCL -> GP5 (pin 7)
-
+# main.py - read a BME280 on a Pico W (I2C0: SDA=GP4, SCL=GP5)
 from machine import Pin, I2C
 import time
-from bmp180 import BMP180
+from bme280 import BME280
 
 i2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=100000)
-print("I2C devices found:", [hex(a) for a in i2c.scan()])  # expect ['0x77']
+sensor = BME280(i2c)  # auto-detects 0x76 / 0x77
 
-sensor = BMP180(i2c, oversampling=3)
-# For accurate altitude, set today's local sea-level pressure (in Pa), e.g. 1018.2 hPa -> 101820
-# sensor.sea_level_pa = 101820
+print("Sensor at 0x%02X, chip ID 0x%02X (%s)" % (
+    sensor.address, sensor.chip_id,
+    "BME280" if sensor.has_humidity else "BMP280 - no humidity"))
 
 while True:
-    try:
-        temp_c, pressure_pa = sensor.read()
-        temp_f = temp_c * 9 / 5 + 32
-        hpa = pressure_pa / 100
-        inhg = pressure_pa / 3386.39
-        alt_m = sensor.altitude(pressure_pa)
-        print(f"Temp: {temp_c:.1f}°C / {temp_f:.1f}°F   "
-              f"Pressure: {hpa:.1f} hPa / {inhg:.2f} inHg   "
-              f"Altitude: ~{alt_m:.0f} m")
-    except OSError as e:
-        print("Read failed:", e)
-    time.sleep(300)
+    t, p, h = sensor.read()
+    f = t * 9 / 5 + 32
+    line = "Temp: %.2f C (%.2f F)  Pressure: %.2f hPa" % (t, f, p)
+    if h is not None:
+        line += "  Humidity: %.1f %%" % h
+    print(line)
+    time.sleep(60)

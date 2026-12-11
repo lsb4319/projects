@@ -1,11 +1,11 @@
-from machine import Pin
-import dht, time
-
-sensor = dht.DHT11(Pin(15))
+import board
+import busio
+import time
+from adafruit_bme280 import basic as adafruit_bme280
+i2c=busio.I2C(board.D3, board.D2)
+bme280 = adafruit_bme280.Adafruit_BME280_I2C(i2c)
 while True:
-    try:
-        sensor.measure()
-        print(f"Temperature: {sensor.temperature()}°C, Humidity: {sensor.humidity()}% ")
-    except OSError as e:
-        print("Failed to read sensor.", e)
-    time.sleep(300)
+    print("\nTemperature: %0.1f C" % bme280.temperature)
+    print("Humidity: %0.1f %%" % bme280.humidity)
+    print("Pressure: %0.1f hPa" % bme280.pressure)
+    time.sleep(1)
