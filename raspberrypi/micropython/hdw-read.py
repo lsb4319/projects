@@ -35,6 +35,6 @@ def read():
     return temp_c, p / 100
 
 while True:
-    t, p = read()
-    print("{:.1f} C   {:.1f} hPa".format(t, p))
-    sleep(60)
+        t, p = read()
+        print("{:.1f} C   {:.1f} hPa".format(t, p))
+        sleep(60)
