@@ -1,6 +1,8 @@
 from machine import Pin, I2C
 from struct import unpack
 from time import sleep, sleep_ms
+import asyncio
+from picozero import DigitalInputDevice
 
 ADDR = 0x77
 i2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=100_000)
@@ -34,7 +36,22 @@ def read():
     p += (((p >> 8) ** 2 * 3038 >> 16) + (-7357 * p >> 16) + 3791) >> 4
     return temp_c, p / 100
 
-while True:
-        t, p = read()
-        print("{:.1f} C   {:.1f} hPa".format(t, p))
-        sleep(60)
+def celcius_to_fahrenheit(c):
+    return c * 9 / 5 + 32
+
+def main():
+    stop_button = DigitalInputDevice(3, pull_up=True, bounce_time=0.05)
+    stop_event = asyncio.Event()
+    stop_button.when_activated = stop_event.set
+    try:
+        while not stop_event.is_set():
+            if stop_event.is_set():
+                break
+            t, p = read()
+            print("{:.1f} C {:.1f} F  {:.1f} hPa".format(t, celcius_to_fahrenheit(t), p))
+            sleep(60)
+    finally:
+        stop_button.close()
+
+if __name__ == "__main__":
+    main()
