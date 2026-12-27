@@ -38,48 +38,48 @@ window.config(menu=menubar)
 widgets =['label', 'entry', 'password', 'radio buttons', 'check buttons','button']
 x=0
 for widget in widgets:
-    label = tk.Label(window, text=widget)
+    label = Tk.Label(window, text=widget)
     label.grid(row=x, column=0)
     x+=1
 #--------------/titles--------------------#
 
 #---------------label--------------------#
-label = tk.Label(window, text="Label")
+label = Tk.Label(window, text="Label")
 label.grid(row=0, column =1)
 
 
 #---------------entry--------------------#
-entry=tk.Entry(window)
+entry=Tk.Entry(window)
 entry.grid(row=1, column =1)
 
 
 #---------------password--------------------#
-entry=tk.Entry(window, show="*")
+entry=Tk.Entry(window, show="*")
 entry.grid(row=2, column =1)
 
 #---------------radio buttons--------------------#
-radio_button_frame=tk.Frame(window)
+radio_button_frame=Tk.Frame(window)
 radio_button_frame.grid(row=3, column =1)
-radiobutton1 = tk.Radiobutton(radio_button_frame,
+radiobutton1 = Tk.Radiobutton(radio_button_frame,
                                    text="Radiobutton 1", value=1)
-radiobutton2 = tk.Radiobutton(radio_button_frame,
+radiobutton2 = Tk.Radiobutton(radio_button_frame,
                                    text="Radiobutton 2", value=2)
 radiobutton1.pack()
 radiobutton2.pack()
 
 
 #---------------Check Buttons--------------------#
-check_button_frame=tk.Frame(window)
+check_button_frame=Tk.Frame(window)
 check_button_frame.grid(row=4, column =1)
-checkbutton1 = tk.Checkbutton(check_button_frame,
+checkbutton1 = Tk.Checkbutton(check_button_frame,
                                    text="Checkbutton 1",)
-checkbutton2 = tk.Checkbutton(check_button_frame,
+checkbutton2 = Tk.Checkbutton(check_button_frame,
                                    text="Checkbutton 2",)
 checkbutton1.pack()
 checkbutton2.pack()
 
 #---------------Buttons--------------------#
-button=tk.Button(window, text='Submit',)
+button=Tk.Button(window, text='Submit',)
 button.grid(row=5, column=1)
 
 
